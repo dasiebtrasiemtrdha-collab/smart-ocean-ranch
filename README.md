@@ -116,9 +116,9 @@ Socket.IO 事件：
 
 ## Render 部署后端
 
-仓库根目录已提供 `render.yaml`。推荐用 Render Blueprint 部署，这样会自动读取构建命令、启动命令、环境变量和 SQLite 持久化磁盘配置。
+仓库根目录已提供 `render.yaml`。当前配置使用 Render Free Web Service，适合演示和联调，不需要绑定付费实例。Free Web Service 的本地文件系统是临时的，服务重启或休眠唤醒后会自动重新迁移并补种子数据。
 
-### Blueprint 部署
+### 方式一：Blueprint 部署
 
 1. 将本项目推送到 GitHub 或 GitLab。
 2. 打开 Render Dashboard。
@@ -126,60 +126,61 @@ Socket.IO 事件：
 4. 选择 `Blueprint`。
 5. 连接本项目仓库。
 6. Render 会读取根目录的 `render.yaml` 并创建 `smart-ocean-ranch-api` 服务。
-7. 确认创建，等待部署完成。
+7. 确认实例类型是 `Free`，等待部署完成。
 8. 部署成功后访问：
 
 ```text
-https://你的-render-服务名.onrender.com/api/health
+https://smart-ocean-ranch-api.onrender.com/api/health
 ```
 
 看到 `{"code":0,"message":"success"}` 即表示后端可用。
 
-### 手动部署参数
+### 方式二：手动部署参数
 
 如果不用 Blueprint，也可以手动创建 Web Service：
 
 - Root Directory：仓库根目录
 - Runtime：Node
+- Instance Type：Free
 - Build Command：`cd server && npm ci && npx prisma generate && npm run build`
 - Start Command：`cd server && npm run render:start`
 - Health Check Path：`/api/health`
-- Persistent Disk：挂载到 `/opt/render/project/src/server/prisma-data`，大小 1GB
 
 环境变量：
 
 ```text
 NODE_VERSION=22
 NODE_ENV=production
-DATABASE_URL=file:/opt/render/project/src/server/prisma-data/dev.db
-CORS_ORIGIN=https://smart-ocean-ranch-dashboard.netlify.app,http://localhost:5173
+DATABASE_URL=file:/tmp/smart-ocean-ranch/dev.db
+CORS_ORIGIN=https://smart-ocean-ranch.onrender.com,http://localhost:5173
 SIMULATORS_ENABLED=true
 ```
 
-说明：当前原型使用 SQLite。Render 上需要 Persistent Disk 才能持久保存数据库；如果不挂载磁盘，重新部署后数据可能丢失。
+说明：当前原型使用 SQLite。Free Web Service 不能挂载持久磁盘，所以数据会在重启后重新初始化；如果后续要长期保存真实业务数据，建议改接 Render Postgres、Supabase 或 Neon。
 
-## Netlify 部署前端
+## Render 静态站接入后端
 
-当前前端站点：
-
-```text
-https://smart-ocean-ranch-dashboard.netlify.app
-```
-
-后端部署到 Render 后，需要把 Netlify 的环境变量改成 Render 公网地址：
+当前前端静态站：
 
 ```text
-VITE_API_BASE_URL=https://你的-render-服务名.onrender.com/api
-VITE_SOCKET_URL=https://你的-render-服务名.onrender.com
+https://smart-ocean-ranch.onrender.com
 ```
+
+后端部署到 Render 后，需要在静态站的 Environment Variables 中设置：
+
+```text
+VITE_API_BASE_URL=https://smart-ocean-ranch-api.onrender.com/api
+VITE_SOCKET_URL=https://smart-ocean-ranch-api.onrender.com
+```
+
+如果你的后端服务名就叫 `smart-ocean-ranch-api`，前端代码已经内置了这个生产默认值，可以不额外配置环境变量。只有当你改了后端服务名或自定义域名时，才需要在 Render 静态站里覆盖这两个变量。
 
 修改位置：
 
-1. Netlify Dashboard 进入 `smart-ocean-ranch-dashboard` 站点。
-2. 打开 `Site configuration`。
-3. 进入 `Environment variables`。
+1. Render Dashboard 进入 `smart-ocean-ranch` 静态站。
+2. 打开 `Environment`。
 4. 修改上面两个变量。
-5. 触发一次 `Deploys -> Trigger deploy -> Deploy site`。
+5. 点击 `Manual Deploy -> Deploy latest commit` 重新部署。
 
 重新部署后，线上前端会通过 Render 后端读取真实 API 数据，并接收 Socket.IO 实时推送。
 

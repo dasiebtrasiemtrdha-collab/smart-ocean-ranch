@@ -2,7 +2,7 @@ services:
   - type: web
     name: smart-ocean-ranch-api
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: cd server && npm ci && npx prisma generate && npm run build
     startCommand: cd server && npm run render:start
     healthCheckPath: /api/health
@@ -12,12 +12,8 @@ services:
       - key: NODE_ENV
         value: production
       - key: DATABASE_URL
-        value: file:/opt/render/project/src/server/prisma-data/dev.db
+        value: file:/tmp/smart-ocean-ranch/dev.db
       - key: CORS_ORIGIN
-        value: https://smart-ocean-ranch-dashboard.netlify.app,http://localhost:5173
+        value: https://smart-ocean-ranch.onrender.com,http://localhost:5173
       - key: SIMULATORS_ENABLED
         value: "true"
-    disk:
-      name: sqlite-data
-      mountPath: /opt/render/project/src/server/prisma-data
-      sizeGB: 1

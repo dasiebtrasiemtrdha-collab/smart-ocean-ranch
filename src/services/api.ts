@@ -1,6 +1,10 @@
 import type { Alarm, AlarmStatus, DashboardSummary, DeviceStatus, TaskStatus } from '../types';
 
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3001/api';
+const defaultApiBaseUrl = import.meta.env.PROD
+  ? 'https://smart-ocean-ranch-api.onrender.com/api'
+  : 'http://localhost:3001/api';
+
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? defaultApiBaseUrl;
 
 interface ApiEnvelope<T> {
   code: number;
