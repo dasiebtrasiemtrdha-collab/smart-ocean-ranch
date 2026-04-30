@@ -1,6 +1,8 @@
 {
   "name": "smart-ocean-ranch-server",
   "version": "1.0.0",
+  "author": "刘帅，南京大学电子科学与工程学院博士生",
+  "description": "智慧海洋牧场养殖监测系统后端 API 服务。",
   "private": true,
   "type": "module",
   "scripts": {

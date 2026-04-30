@@ -24,12 +24,12 @@ export default function HeaderBar({ currentTime }: { currentTime: dayjs.Dayjs })
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-sm font-semibold text-cyan-50">
-              <span>开发管理员 刘帅</span>
+              <span>刘帅</span>
               <span className="h-1 w-1 rounded-full bg-cyan-300" />
-              <span className="text-xs font-normal text-slate-300">南京大学</span>
+              <span className="text-xs font-normal text-slate-300">博士生</span>
             </div>
             <div className="mt-1 truncate text-[11px] leading-none text-cyan-100/85">
-              南京大学天空地一体智能信息网络研究所
+              南京大学电子科学与工程学院
             </div>
           </div>
         </div>

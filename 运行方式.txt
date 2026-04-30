@@ -1,8 +1,13 @@
-公网后端隧道：
-https://informational-appeals-blair-periodic.trycloudflare.com/api/health
+线上查看方式一（推荐）：
+前端：
+https://smart-ocean-ranch.onrender.com
+如果页面能正常显示大屏，等 10 到 30 秒看一下数据是否加载出来。Render 免费后端可能会休眠，第一次连接会慢一点。
+同时测试后端数据库连接：
+https://smart-ocean-ranch-api.onrender.com/api/health
+显示{"code":0,"message":"success","data":{"status":"ok","time":"2026-04-30T06:22:43.369Z","allowedOrigins":["https://smart-ocean-ranch.onrender.com","http://localhost:5173"]}}
+则后端数据库链接成功
 
-前端线上页面：
-https://smart-ocean-ranch-dashboard.netlify.app
+
 
 在项目根目录 C:\Users\Admin\Desktop\muchang 运行。
 
@@ -27,3 +32,4 @@ http://localhost:3001/api/health
 后续数据库已经初始化过以后，也可以在根目录一键启动：
 cd C:\Users\Admin\Desktop\muchang
 npm run dev:all
+

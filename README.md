@@ -2,6 +2,14 @@
 
 这是一个前后端分离的智慧海洋牧场养殖监测系统原型。前端保留 React + TypeScript + Vite 的深蓝科技大屏效果，后端使用 Express + Prisma + SQLite + Socket.IO 提供真实 REST API、WebSocket 实时推送、数据库存储和设备数据模拟。
 
+## 项目信息
+
+- 作者：刘帅
+- 单位：南京大学电子科学与工程学院
+- 身份：博士生
+- 线上前端：https://smart-ocean-ranch.onrender.com
+- 线上后端：https://smart-ocean-ranch-api.onrender.com
+
 ## 技术栈
 
 - 前端：React 18、TypeScript、Vite、ECharts、Tailwind CSS、Socket.IO Client
