@@ -1,0 +1,11 @@
+export class HttpError extends Error {
+  statusCode: number;
+
+  constructor(statusCode: number, message: string) {
+    super(message);
+    this.statusCode = statusCode;
+  }
+}
+
+export const notFound = (message = '资源不存在') => new HttpError(404, message);
+export const badRequest = (message = '请求参数错误') => new HttpError(400, message);

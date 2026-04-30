@@ -1,0 +1,29 @@
+公网后端隧道：
+https://informational-appeals-blair-periodic.trycloudflare.com/api/health
+
+前端线上页面：
+https://smart-ocean-ranch-dashboard.netlify.app
+
+在项目根目录 C:\Users\Admin\Desktop\muchang 运行。
+
+第一次运行先初始化后端数据库：
+cd C:\Users\Admin\Desktop\muchang\server
+npm install
+npx prisma migrate dev
+npm run seed
+npm run dev
+
+再开一个新的 PowerShell 启动前端：
+cd C:\Users\Admin\Desktop\muchang
+npm install
+npm run dev
+
+然后浏览器打开：
+http://localhost:5173
+
+后端地址是：
+http://localhost:3001/api/health
+
+后续数据库已经初始化过以后，也可以在根目录一键启动：
+cd C:\Users\Admin\Desktop\muchang
+npm run dev:all

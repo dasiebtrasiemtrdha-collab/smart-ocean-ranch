@@ -1,0 +1,143 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Area {
+  id                  String               @id
+  name                String
+  type                String
+  cageCount           Int
+  species             String
+  fishStock           Int
+  location            String
+  waterBody           Float                @default(0)
+  feedPoints          Int                  @default(0)
+  status              String
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  devices             Device[]
+  waterQualityRecords WaterQualityRecord[]
+  alarms              Alarm[]
+  videos              VideoSource[]
+  analysisRecords     AnalysisRecord[]
+  patrolTasks         PatrolTask[]
+}
+
+model Device {
+  id         String        @id
+  name       String
+  type       String
+  areaId     String
+  status     String
+  battery    Int
+  depth      Float?
+  latitude   Float
+  longitude  Float
+  lastUpdate DateTime
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  area       Area          @relation(fields: [areaId], references: [id], onDelete: Cascade)
+  alarms     Alarm[]
+  videos     VideoSource[]
+}
+
+model WaterQualityRecord {
+  id              String   @id @default(cuid())
+  areaId          String
+  temperature     Float
+  salinity        Float
+  dissolvedOxygen Float
+  ph              Float
+  turbidity       Float
+  status          String
+  recordedAt      DateTime
+  area            Area     @relation(fields: [areaId], references: [id], onDelete: Cascade)
+
+  @@index([areaId, recordedAt])
+}
+
+model Alarm {
+  id        String    @id @default(cuid())
+  time      DateTime
+  areaId    String
+  deviceId  String?
+  content   String
+  level     String
+  status    String
+  handledAt DateTime?
+  handler   String?
+  remark    String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  area      Area      @relation(fields: [areaId], references: [id], onDelete: Cascade)
+  device    Device?   @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+
+  @@index([areaId, status, level])
+}
+
+model VideoSource {
+  id        String   @id
+  name      String
+  deviceId  String
+  areaId    String
+  streamUrl String
+  status    String
+  type      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  area      Area     @relation(fields: [areaId], references: [id], onDelete: Cascade)
+  device    Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+}
+
+model WeatherRecord {
+  id               String   @id @default(cuid())
+  weather          String
+  temperature      Float
+  humidity         Float
+  windSpeed        Float
+  windDirection    String
+  waveHeight       Float
+  tideLevel        Float
+  currentDirection Float
+  currentSpeed     Float
+  visibility       Float
+  recordedAt       DateTime
+
+  @@index([recordedAt])
+}
+
+model AnalysisRecord {
+  id                    String   @id @default(cuid())
+  areaId                String
+  fishActivity          Int
+  estimatedYield        Float
+  averageWeight         Float
+  feedingAmount         Float
+  feedingTimes          Int
+  abnormalBehaviorCount Int
+  deathCount            Int
+  diseaseRisk           String
+  recordedAt            DateTime
+  area                  Area     @relation(fields: [areaId], references: [id], onDelete: Cascade)
+
+  @@index([areaId, recordedAt])
+}
+
+model PatrolTask {
+  id          String   @id @default(cuid())
+  name        String
+  areaId      String
+  content     String
+  plannedTime DateTime
+  status      String
+  executor    String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  area        Area     @relation(fields: [areaId], references: [id], onDelete: Cascade)
+}

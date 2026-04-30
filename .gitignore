@@ -1,0 +1,17 @@
+node_modules/
+server/node_modules/
+dist/
+server/dist/
+.netlify/
+netlify-deploy-staging/
+server/prisma/dev.db
+server/prisma/dev.db-*
+server/prisma-data/
+*.log
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+!server/.env.example
+海洋牧场录屏.gif
+海洋牧场录屏.mp4
